@@ -1,6 +1,7 @@
 export function parseCommand(input) {
   const value = input.trim();
   const normalized = value.toLowerCase().replace(/[?!.,]/g, ' ').replace(/\s+/g, ' ');
+  if (/\b(?:cancel|stop|clear)\b.*\btimer\b/.test(normalized)) return { type: 'cancel-timer' };
   if (/\btimer\b/.test(normalized)) return { type: 'timer', value };
   if (/\b(?:what(?:'s| is)?|tell me)\s+(?:(?:the )?time|time)\b|^time\b/.test(normalized)) return { type: 'time' };
   if (/\b(?:today'?s date|date today|what date is it|what is the date)\b/.test(normalized)) return { type: 'date' };

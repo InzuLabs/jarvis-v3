@@ -58,7 +58,7 @@ export function createVoiceController({ onState, onTranscript, onError }) {
   }
 
   function speak(text) {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
       onError?.('Read aloud is not supported in this browser.');
       return false;
     }
@@ -74,14 +74,14 @@ export function createVoiceController({ onState, onTranscript, onError }) {
   }
 
   function stopSpeaking() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
     speaking = false;
     if (!recognition) setState('IDLE');
   }
 
   return {
     canListen: Boolean(Recognition),
-    canSpeak: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+    canSpeak: Boolean(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'),
     startListening,
     stopListening,
     speak,

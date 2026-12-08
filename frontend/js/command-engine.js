@@ -16,7 +16,7 @@ function calculate(expression) {
 }
 
 export async function executeCommand(text, dependencies) {
-  const { state, api, persist, startTimer, openUrl = url => window.open(url, '_blank', 'noopener') } = dependencies;
+  const { state, api, persist, startTimer, stopTimer, openUrl = url => window.open(url, '_blank', 'noopener') } = dependencies;
   const context = buildContext(state);
   const command = parseCommand(text);
   try {
@@ -29,6 +29,9 @@ export async function executeCommand(text, dependencies) {
         startTimer(seconds);
         return reply(`Timer started for ${formatTime(seconds)}. I shall keep watch locally`, context);
       }
+      case 'cancel-timer':
+        stopTimer();
+        return reply('The active timer has been cancelled', context);
       case 'note':
         state.notes.push({ id: Date.now(), title: command.text, body: command.text, createdAt: new Date().toISOString() });
         persist('notes');
